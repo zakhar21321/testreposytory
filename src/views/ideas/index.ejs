@@ -1,0 +1,25 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Идеи</h2>
+  <% if (currentUser) { %>
+    <a class="btn btn-success" href="/ideas/new">+ Новая идея</a>
+  <% } %>
+  </div>
+<div class="row g-3">
+  <% ideas.forEach(idea => { %>
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title"><a href="/ideas/<%= idea.id %>"><%= idea.title %></a></h5>
+          <p class="card-text text-muted">Автор: <%= idea.author %></p>
+          <p class="card-text"><%= idea.description.length > 180 ? idea.description.slice(0, 180) + '…' : idea.description %></p>
+        </div>
+        <div class="card-footer d-flex gap-3">
+          <span>❤️ <%= idea.likes_count %></span>
+          <span>💬 <%= idea.comments_count %></span>
+          <span class="ms-auto text-muted small"><%= new Date(idea.created_at).toLocaleString('ru-RU') %></span>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+

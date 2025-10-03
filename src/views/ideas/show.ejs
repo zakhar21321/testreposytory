@@ -1,0 +1,37 @@
+<article class="mb-4">
+  <h2><%= idea.title %></h2>
+  <p class="text-muted">Автор: <%= idea.author %> • <%= new Date(idea.created_at).toLocaleString('ru-RU') %></p>
+  <p><%= idea.description %></p>
+  <div class="d-flex gap-3 align-items-center">
+    <form method="post" action="/ideas/<%= idea.id %>/like">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button class="btn <%= userLiked ? 'btn-secondary' : 'btn-outline-secondary' %>" <%= userLiked ? 'disabled' : '' %> type="submit">❤️ Нравится</button>
+    </form>
+    <div>Лайков: <strong><%= likesCount %></strong></div>
+    <a class="btn btn-link" href="/ideas">← Назад к идеям</a>
+  </div>
+</article>
+
+<section class="mt-4">
+  <h4>Комментарии</h4>
+  <% if (currentUser) { %>
+  <form method="post" action="/ideas/<%= idea.id %>/comments" class="mb-3">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="mb-2">
+      <textarea class="form-control" name="body" rows="3" placeholder="Ваш комментарий" required></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Отправить</button>
+  </form>
+  <% } else { %>
+    <div class="alert alert-secondary">Войдите, чтобы оставить комментарий.</div>
+  <% } %>
+  <div class="list-group">
+    <% comments.forEach(c => { %>
+      <div class="list-group-item">
+        <div class="small text-muted"><%= c.author %> • <%= new Date(c.created_at).toLocaleString('ru-RU') %></div>
+        <div><%= c.body %></div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+

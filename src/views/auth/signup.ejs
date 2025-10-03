@@ -1,0 +1,20 @@
+<h2>Регистрация</h2>
+<% if (typeof errors !== 'undefined' && errors.length) { %>
+  <div class="alert alert-danger">
+    <% errors.forEach(e => { %><div><%= e.msg %></div><% }) %>
+  </div>
+<% } %>
+<form method="post" action="/signup">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Пароль (мин. 8 символов)</label>
+    <input class="form-control" type="password" name="password" required />
+  </div>
+  <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+  <a class="btn btn-link" href="/login">У меня уже есть аккаунт</a>
+</form>
+

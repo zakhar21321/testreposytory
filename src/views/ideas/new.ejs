@@ -1,0 +1,19 @@
+<h2>Новая идея</h2>
+<% if (typeof errors !== 'undefined' && errors.length) { %>
+  <div class="alert alert-danger">
+    <% errors.forEach(e => { %><div><%= e.msg %></div><% }) %>
+  </div>
+<% } %>
+<form method="post" action="/ideas">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div class="mb-3">
+    <label class="form-label">Заголовок</label>
+    <input class="form-control" type="text" name="title" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Описание</label>
+    <textarea class="form-control" name="description" rows="6" required></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Опубликовать</button>
+</form>
+
